@@ -239,6 +239,39 @@ Authorized accounts only. Prove exposure via listing/benign object/HEAD; never b
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Sandbox account/bucket you own, dummy canary object.** Prove exposure by reading your own planted canary anonymously — never another tenant's data.
+
+**❌ Vulnerable** — a public-readable bucket policy (and/or ACL) on `lab-canary-bucket`:
+
+```json
+{ "Version": "2012-10-17", "Statement": [
+  { "Effect": "Allow", "Principal": "*", "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::lab-canary-bucket/*" } ] }   // BUG: anyone on the internet can read
+```
+
+**🎯 Prove it** — anonymous (unauthenticated) read of your planted canary:
+
+```bash
+echo "CANARY-7F3A" > canary.txt && aws s3 cp canary.txt s3://lab-canary-bucket/   # setup (your bucket)
+aws s3 cp s3://lab-canary-bucket/canary.txt - --no-sign-request                   # anonymous read
+curl -s https://lab-canary-bucket.s3.amazonaws.com/canary.txt                     # => CANARY-7F3A
+# EVIDENCE: VERIFIED public read of your own canary. Also check: anonymous LIST, and snapshot/backup exposure.
+```
+
+**✅ Fixed** — Block Public Access + least-privilege policy (default-deny public):
+
+```bash
+aws s3api put-public-access-block --bucket lab-canary-bucket \
+  --public-access-block-configuration BlockPublicAcls=true,IgnorePublicAcls=true,BlockPublicPolicy=true,RestrictPublicBuckets=true
+# re-run the anonymous read → AccessDenied. (S3 BPA is on for NEW buckets since Apr 2023; confirm existing ones.)
+```
+
+> Grade by object sensitivity × anonymous reachability. Public-LIST + sensitive objects = Critical; a public static asset bucket may be intended.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

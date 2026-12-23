@@ -254,6 +254,39 @@ Authorized projects only; prefer path analysis; any live step is a benign read a
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own GCP sandbox project.** Prove the impersonation/escalation path; `--impersonate-service-account` shows capability cleanly.
+
+**❌ Vulnerable** — a low-priv principal granted `iam.serviceAccountTokenCreator` on a high-priv SA (classic GCP privesc):
+
+```
+user:dev@lab → roles/iam.serviceAccountTokenCreator on sa: admin-sa@proj.iam.gserviceaccount.com
+# BUG: dev can mint tokens AS admin-sa, inheriting its (much larger) permissions
+```
+
+**🎯 Prove it** — impersonate the privileged SA and act with its rights (in your own project):
+
+```bash
+gcloud projects get-iam-policy proj --format=json | jq '.bindings[] | select(.role|test("TokenCreator"))'
+gcloud storage ls --impersonate-service-account=admin-sa@proj.iam.gserviceaccount.com gs://lab-canary/
+# the call succeeds AS admin-sa. EVIDENCE: VERIFIED escalation path (your sandbox).
+# (related edges: actAs + deploy, setIamPolicy, SA key creation — enumerate with CloudFox/PurplePanda.)
+```
+
+**✅ Fixed** — remove the escalation grant; least-privilege; no long-lived SA keys:
+
+```bash
+gcloud iam service-accounts remove-iam-policy-binding admin-sa@proj.iam.gserviceaccount.com \
+  --member="user:dev@lab" --role="roles/iam.serviceAccountTokenCreator"
+# grant only the minimal role on the minimal resource; prefer workload identity over SA keys;
+# alert on SA key creation + TokenCreator grants (see the Logging page).
+```
+
+> GCP privesc is an impersonation-graph problem (TokenCreator / actAs / setIamPolicy). Prove the path by impersonating in your own project; confirm the grant server-side.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

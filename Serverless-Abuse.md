@@ -226,6 +226,42 @@ Authorized accounts only; benign canaries; confirm creds read-only; don't pivot 
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own sandbox function.** The key idea: a function runs AS an IAM identity, so injection/SSRF there inherits that role.
+
+**❌ Vulnerable (AWS Lambda)** — event data flows into a shell call + an over-broad execution role:
+
+```python
+import os, subprocess
+def handler(event, _):
+    name = event["name"]                              # attacker-controlled event field
+    return subprocess.check_output(f"echo Hello {name}", shell=True)   # BUG: command injection
+# execution role has s3:* / secretsmanager:* (BUG: far more than this function needs)
+```
+
+**🎯 Prove it** — inject via the event, then abuse the inherited execution-role creds:
+
+```bash
+# inject a canary command through the event field:
+aws lambda invoke --function-name lab-fn --payload '{"name":"$(id>/tmp/c; cat /tmp/c)"}' out.json; cat out.json
+# from within the function, the execution-role creds live in env/metadata → inherit the role's reach:
+#   env AWS_ACCESS_KEY_ID / aws sts get-caller-identity → the function's role → s3/secrets it can touch.
+# EVIDENCE: VERIFIED injection + over-broad role (sandbox). Also check env-var secrets + SSRF->creds.
+```
+
+**✅ Fixed** — no shell on untrusted input + least-privilege execution role + secrets by reference:
+
+```python
+return f"Hello {html.escape(event['name'])}"    # no shell; validate/encode input
+# execution role: ONLY the exact actions/resources this function needs (no s3:*/secrets:*)
+# secrets via Secrets Manager reference, not plaintext env (see Secrets-In-Cloud page)
+```
+
+> Scope the execution role as if the function were public — because a reachable injection/SSRF makes it so.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

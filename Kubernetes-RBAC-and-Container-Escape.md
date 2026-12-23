@@ -264,6 +264,39 @@ Authorized clusters only; prefer analysis evidence; run escape/post-ex in a lab 
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own test cluster (kind/minikube).** Prove the RBAC/escape path; use `auth can-i` to show capability without wrecking the cluster.
+
+**❌ Vulnerable** — a ServiceAccount bound to an over-broad Role (secrets read + exec), on a privileged pod:
+
+```yaml
+kind: ClusterRoleBinding        # BUG: app SA bound to cluster-admin-ish power
+roleRef: { kind: ClusterRole, name: cluster-admin }
+subjects: [{ kind: ServiceAccount, name: app-sa, namespace: default }]
+```
+
+**🎯 Prove it** — from the pod's SA, enumerate what it can do, then read a canary secret:
+
+```bash
+kubectl auth can-i --list --as=system:serviceaccount:default:app-sa   # => secrets *, pods/exec, etc.
+kubectl auth can-i get secrets --as=system:serviceaccount:default:app-sa    # yes  (capability shown safely)
+kubectl get secret lab-canary -o jsonpath='{.data.token}' | base64 -d      # => CANARY-7F3A
+# escape check (your node): privileged:true / hostPID / hostPath mounts → node reachable. EVIDENCE: VERIFIED.
+```
+
+**✅ Fixed** — least-privilege RBAC + a restricted pod security standard:
+
+```yaml
+kind: Role                       # namespaced, minimal verbs/resources
+rules: [{ apiGroups: [""], resources: ["configmaps"], verbs: ["get"] }]   # no secrets, no exec
+# Pod Security 'restricted': drop privileged, hostPID/hostNetwork, hostPath; runAsNonRoot; seccomp RuntimeDefault.
+```
+
+> The finding is the *reachable* capability (secrets/exec/node), proven with `auth can-i` + a canary read — not a theoretical CVE.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

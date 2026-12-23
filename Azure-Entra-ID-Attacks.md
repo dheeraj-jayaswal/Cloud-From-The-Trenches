@@ -258,6 +258,39 @@ Authorized tenants only; prefer path analysis; any live credential/role step is 
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own Entra tenant.** Analysis-first — show the escalation path via enumeration; demonstrate end-to-end only in a tenant you own.
+
+**❌ Vulnerable** — an app registration / service principal with an over-broad app role + a long-lived client secret:
+
+```
+App 'lab-app' granted Microsoft Graph application permission: Directory.ReadWrite.All (admin-consented)
+Client secret valid 24 months, stored in config.   # BUG: a leaked secret = directory write as the app
+```
+
+**🎯 Prove it (safely)** — enumerate the path; confirm capability without abusing it:
+
+```bash
+# map SPs, app roles, owners, and escalation edges (read-only enumeration):
+AzureHound / roadrecon gather        # then inspect in BloodHound: who can add creds to a privileged SP?
+az ad sp show --id <appId> --query "appRoles"      # shows the over-broad grant
+# capability is shown by the graph (add-secret-to-privileged-SP / consent abuse). EVIDENCE: STRONG SIGNAL;
+# VERIFIED only if you exercise it in YOUR tenant. Don't touch a client's live directory.
+```
+
+**✅ Fixed** — least-privilege Graph perms, short-lived creds, consent governance:
+
+```
+Replace Directory.ReadWrite.All with the minimal scoped permission the app truly needs.
+Prefer workload-identity federation over client secrets; if secrets, short TTL + rotation + Key Vault.
+Lock down admin-consent workflow; alert on addPassword/addKey to privileged SPs (see the Logging page).
+```
+
+> The dangerous edge is usually "who can add credentials to a privileged SP / consent an app" — surface it with the graph, confirm server-side.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
