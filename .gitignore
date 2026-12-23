@@ -1,0 +1,25 @@
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*~
+.idea/
+.vscode/
+
+# Local scratch / lab artifacts that should never be published
+*.local
+*.env
+.env
+scratch/
+labs/local/
+
+# Cloud credentials / secrets — never commit (see SECURITY.md)
+*secret*
+*credential*
+credentials
+*.pem
+*.key
+.aws/
+.azure/
+gcloud/
+*_accessKeys.csv
