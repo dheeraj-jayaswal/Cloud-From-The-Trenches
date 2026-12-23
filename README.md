@@ -74,8 +74,8 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 
 | Topic | Page |
 |---|---|
-| Kubernetes RBAC, workload identity & container escape | *(planned)* |
-| Registry & image supply chain | *(planned)* |
+| Kubernetes RBAC, workload identity & container escape | [Kubernetes-RBAC-and-Container-Escape.md](Kubernetes-RBAC-and-Container-Escape.md) |
+| Registry & image supply chain | [Registry-and-Image-Supply-Chain.md](Registry-and-Image-Supply-Chain.md) |
 
 ### Detection & Movement
 
