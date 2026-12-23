@@ -67,8 +67,8 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 
 | Topic | Page |
 |---|---|
-| Object storage exposure (S3 / Blob / GCS) & snapshots | *(planned)* |
-| Secrets in cloud (KMS, Secrets Manager, params, env) | *(planned)* |
+| Object storage exposure (S3 / Blob / GCS) & snapshots | [Object-Storage-Exposure.md](Object-Storage-Exposure.md) |
+| Secrets in cloud (KMS, Secrets Manager, params, env) | [Secrets-In-Cloud.md](Secrets-In-Cloud.md) |
 
 ### Containers & Kubernetes
 
