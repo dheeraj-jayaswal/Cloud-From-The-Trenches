@@ -53,8 +53,8 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 | Topic | Page |
 |---|---|
 | IAM Privilege Escalation (AWS / Azure / GCP) | [IAM-Privilege-Escalation.md](IAM-Privilege-Escalation.md) |
-| Azure Entra ID (Azure AD) attacks | *(planned)* |
-| GCP IAM & service-account abuse | *(planned)* |
+| Azure Entra ID (Azure AD) attacks | [Azure-Entra-ID-Attacks.md](Azure-Entra-ID-Attacks.md) |
+| GCP IAM & service-account abuse | [GCP-IAM-and-Service-Account-Abuse.md](GCP-IAM-and-Service-Account-Abuse.md) |
 
 ### Compute & Metadata
 
