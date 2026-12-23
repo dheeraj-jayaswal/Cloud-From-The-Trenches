@@ -249,6 +249,41 @@ Authorized accounts only; never disable prod logging; persistence artifacts are 
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own sandbox account.** Prove the *capability* to blind logging and the *persistence* via a reversible, labelled artifact — never disable a client's prod logging.
+
+**❌ Vulnerable** — the foothold identity can stop the trail, and nothing alerts on identity/trust creation:
+
+```
+Role 'dev' allows cloudtrail:StopLogging, cloudtrail:DeleteTrail, iam:CreateUser/CreateAccessKey
+No alert on StopLogging / new IAM user / new access key.   # BUG: evasion + silent persistence
+```
+
+**🎯 Prove it** — show the capability (don't actually blind prod) + a reversible backdoor:
+
+```bash
+# EVASION as CAPABILITY (permission check, not action):
+aws iam simulate-principal-policy --policy-source-arn <dev-role> --action-names cloudtrail:StopLogging
+# => allowed  → EVIDENCE: VERIFIED capability WITHOUT stopping logging.
+# PERSISTENCE (reversible, clearly-labelled test artifact, then remove):
+aws iam create-user --user-name zz-lab-backdoor-DELETE-ME
+aws iam create-access-key --user-name zz-lab-backdoor-DELETE-ME   # survives rotating the breached cred
+aws iam delete-access-key ... ; aws iam delete-user --user-name zz-lab-backdoor-DELETE-ME   # cleanup
+```
+
+**✅ Fixed** — centralise + protect logs, least-priv the dangerous actions, alert on both:
+
+```
+Org-wide multi-region CloudTrail + data events → separate locked logging account (immutable retention).
+Remove StopLogging/DeleteTrail from app roles. HIGH-SEV alert on: StopLogging/DeleteTrail/sink delete,
+new IAM user/key, added role-trust/federation, SP addPassword, SA key create. Eviction != rotation.
+```
+
+> Prove evasion as a *permission*, persistence as a *reversible labelled artifact you delete*. Never destroy a client's audit trail to "prove" it.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

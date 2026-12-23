@@ -227,6 +227,39 @@ Authorized accounts only; prove each hop with its benign method; stop at demonst
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Reuses the SSRF→metadata lab** ([`labs/ssrf-metadata/`](labs/ssrf-metadata/)) as hop 1, then reasons the chain forward. Prove each hop with its page's safe method; stop at demonstrated control.
+
+**❌ Vulnerable (the chain)** — an app SSRF + an over-broad instance role = app → cloud → account:
+
+```
+web SSRF (/fetch?url=) ──► 169.254.169.254 (IMDS) ──► instance-role creds ──► s3:* / iam:* ──► account
+# BUG at every edge: SSRF reachable, IMDSv1 allowed, role far too broad
+```
+
+**🎯 Prove it** — walk the edges, each with the benign method, stopping at control:
+
+```bash
+# hop 1 (runnable locally): the lab SSRF reads FAKE role creds from the mock IMDS:
+cd labs/ssrf-metadata && python3 mock_imds.py & python3 vulnerable_app.py & ./attack.sh
+# hop 2 (your sandbox): with those creds, confirm reach WITHOUT abusing it —
+aws sts get-caller-identity ; aws s3 ls --impersonate... # identity + a read-only list = path shown
+# EVIDENCE: grade by the WEAKEST EXECUTED link — if hop 2 is read-only-confirmed, chain = STRONG SIGNAL end-to-end.
+```
+
+**✅ Fixed** — break ONE edge and the whole chain collapses:
+
+```
+Fix the SSRF (allow-list + block link-local)  OR  enforce IMDSv2 + hop-limit 1  OR  scope the instance
+role to least privilege. Any single one defeats app→cloud→account. Prioritise the edge that kills the
+most chains (usually least-privilege roles + IMDSv2).
+```
+
+> The deliverable is the *graph + story*: entry → each edge → impact, with the one cheapest fix called out.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

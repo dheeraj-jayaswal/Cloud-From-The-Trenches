@@ -243,6 +243,41 @@ Authorized systems only; benign test artifacts; remove anything you push; never 
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own registry/image + dummy canary.** Show a secret baked into a layer and an unsigned image accepted — locally.
+
+**❌ Vulnerable** — a secret copied into a build layer + no signature/provenance required:
+
+```dockerfile
+FROM python:3.12-slim
+COPY .env /app/.env          # BUG: secret persists in an image LAYER even if later deleted
+RUN pip install -r req.txt   # unpinned deps; no SBOM; image never signed
+```
+
+**🎯 Prove it** — recover the secret from history/layers and show an unsigned image deploys:
+
+```bash
+echo "CANARY-7F3A" > .env && docker build -t lab/app:1 .
+docker history --no-trunc lab/app:1 | grep -i env        # the COPY layer is visible
+docker save lab/app:1 | tar -tf - | head; # extract layers → grep for CANARY-7F3A  => recovered
+cosign verify lab/app:1 2>&1 || echo "no signature — yet the cluster pulls it anyway"   # EVIDENCE: VERIFIED
+```
+
+**✅ Fixed** — no secrets in images, pin + scan, sign + enforce verification:
+
+```dockerfile
+# use build secrets (--mount=type=secret) or runtime injection; never COPY secrets into a layer
+```
+```bash
+trivy image lab/app:1            # scan for CVEs/secrets as a CI gate
+cosign sign lab/app:1            # sign; admission controller REQUIRES a valid signature + SLSA provenance
+```
+
+> Image layers are append-only — a deleted file still lives in an earlier layer. Rotate any secret found in an image.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

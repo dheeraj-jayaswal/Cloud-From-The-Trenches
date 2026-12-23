@@ -237,6 +237,38 @@ Authorized accounts only; planted benign secrets; recover + confirm read-only; r
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Your own sandbox, dummy canary secret.** Show a secret recoverable from where it shouldn't live — env/IaC/logs — not by cracking KMS.
+
+**❌ Vulnerable** — a secret pasted into plaintext env vars / Terraform state instead of a secrets manager:
+
+```hcl
+resource "aws_lambda_function" "app" {
+  environment { variables = { DB_PASSWORD = "CANARY-7F3A-dbpw" } }   # BUG: plaintext in config + state
+}
+```
+
+**🎯 Prove it** — recover it from the places secrets leak (env, state, image layers, logs):
+
+```bash
+aws lambda get-function-configuration --function-name app --query 'Environment.Variables'  # => CANARY-7F3A-dbpw
+grep -r "CANARY-" terraform.tfstate                 # plaintext in state
+# also: docker history / layer inspect; CloudWatch logs; CI job logs. EVIDENCE: VERIFIED recovery.
+```
+
+**✅ Fixed** — store in a secrets manager, inject at runtime by reference, least-privilege read:
+
+```hcl
+environment { variables = { DB_SECRET_ARN = aws_secretsmanager_secret.db.arn } }   # reference, not value
+# app fetches at runtime via IAM (scoped secretsmanager:GetSecretValue on THIS secret only);
+# rotate the leaked value NOW, enable rotation, keep secrets out of state (mark sensitive / remote encrypted state).
+```
+
+> A secret's blast radius = what it unlocks. Treat any secret found in env/state/image/logs as compromised and rotate.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
