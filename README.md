@@ -61,7 +61,7 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 | Topic | Page |
 |---|---|
 | Cloud Metadata & SSRF-to-Cloud (IMDS/IMDSv2, Azure/GCP metadata) | [Cloud-Metadata-and-SSRF.md](Cloud-Metadata-and-SSRF.md) |
-| Serverless (Lambda / Functions / Cloud Run) abuse | *(planned)* |
+| Serverless (Lambda / Functions / Cloud Run) abuse | [Serverless-Abuse.md](Serverless-Abuse.md) |
 
 ### Storage & Data
 
@@ -81,8 +81,8 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 
 | Topic | Page |
 |---|---|
-| Logging, detection evasion & persistence (CloudTrail/Defender/SCC) | *(planned)* |
-| Cross-surface chains (SSRF→cloud→AD, CI/CD→cloud) | *(planned)* |
+| Logging, detection evasion & persistence (CloudTrail/Defender/SCC) | [Logging-Detection-Evasion-and-Persistence.md](Logging-Detection-Evasion-and-Persistence.md) |
+| Cross-surface chains (SSRF→cloud→AD, CI/CD→cloud) | [Cross-Surface-Chains.md](Cross-Surface-Chains.md) |
 
 ---
 
