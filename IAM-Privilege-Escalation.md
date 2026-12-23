@@ -270,6 +270,43 @@ Authorized accounts only. Prefer read-only graph analysis; any executed escalati
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Analysis-first, no live escalation.** This one is a *policy* you reason about — the safe way to prove an escalation path is to show the permission graph allows it, not to actually seize admin. Use a sandbox account you own for any live step.
+
+**❌ Vulnerable policy** — a "developer" role that can pass a powerful role and launch compute (classic `iam:PassRole` + `ec2:RunInstances` escalation):
+
+```json
+{ "Version": "2012-10-17", "Statement": [
+  { "Effect": "Allow", "Action": ["ec2:RunInstances", "iam:PassRole"], "Resource": "*" }
+]}
+```
+
+**🎯 Prove it (safely)** — show the path by *analysis*, not by escalating prod:
+
+```bash
+# Map who-can-do-what and let the tool surface escalation paths (read-only analysis):
+pmapper graph create          # build the IAM graph for the account
+pmapper query "preset privesc <principal>"    # => flags PassRole+RunInstances as a path to the passed role
+# OR reason manually: this role can launch an instance AND pass a more-privileged role to it,
+# then use that instance's credentials. EVIDENCE: STRONG SIGNAL (path shown); VERIFIED only if you
+# demonstrate it end-to-end in a SANDBOX you own.
+```
+
+**✅ Fixed policy** — remove the escalation primitive; constrain `PassRole` to a specific, least-privileged role via a condition:
+
+```json
+{ "Version": "2012-10-17", "Statement": [
+  { "Effect": "Allow", "Action": "ec2:RunInstances", "Resource": "*" },
+  { "Effect": "Allow", "Action": "iam:PassRole", "Resource": "arn:aws:iam::123456789012:role/app-minimal",
+    "Condition": { "StringEquals": { "iam:PassedToService": "ec2.amazonaws.com" } } }
+]}
+```
+
+> The escalation isn't the `*` on one action — it's the **combination** (`PassRole` + a launch action) that lets a low-priv principal borrow a high-priv role. Scope `PassRole` and the path closes.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```

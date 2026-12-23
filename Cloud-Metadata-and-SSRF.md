@@ -242,6 +242,42 @@ Authorized accounts only. Use your own account/role for credential retrieval; tr
 
 ---
 
+## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
+
+> **Runs fully locally — no real cloud, fake creds.** Complete runnable sample: **[`labs/ssrf-metadata/`](labs/ssrf-metadata/)** (mock IMDS + toy SSRF app + fix). Reproduces the Capital One shape safely.
+
+**❌ Vulnerable** — a "fetch this URL" feature with no destination validation:
+
+```python
+@app.route("/fetch")
+def fetch():
+    url = request.args.get("url", "")      # BUG: attacker controls the full URL
+    return requests.get(url, timeout=3).text
+```
+
+**🎯 Prove it** — point the SSRF at the (mock) metadata endpoint and read the role creds:
+
+```bash
+python3 mock_imds.py & python3 vulnerable_app.py &      # local mock + app
+curl "http://127.0.0.1:8000/fetch?url=http://127.0.0.1:8169/latest/meta-data/iam/security-credentials/lab-demo-role"
+# => {"AccessKeyId":"FAKE-AKIA-LAB-EXAMPLE","SecretAccessKey":"FAKE-SECRET-CANARY-7F3A..."}
+# EVIDENCE: VERIFIED (locally). On real infra these are live instance-role creds -> account access.
+```
+
+**✅ Fixed** — allow-list destinations + reject link-local/private/loopback (app side), and enforce IMDSv2 + least-privilege role (cloud side):
+
+```python
+if p.hostname not in ALLOWED_HOSTS: return "refused", 403
+for res in socket.getaddrinfo(p.hostname, None):
+    ip = ipaddress.ip_address(res[4][0])
+    if ip.is_private or ip.is_loopback or ip.is_link_local: return "refused", 403
+# cloud side: IMDSv2 (session token) + hop-limit 1 + scoped instance role + block egress to 169.254.169.254
+```
+
+> Breaking **either** edge — the app SSRF or the instance's metadata/role config — collapses the chain.
+
+---
+
 ## ✅ Tester's Checklist
 
 ```
