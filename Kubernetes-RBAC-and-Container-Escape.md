@@ -266,6 +266,8 @@ Authorized clusters only; prefer analysis evidence; run escape/post-ex in a lab 
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/kubernetes-rbac-escape/`](labs/kubernetes-rbac-escape/) — clone-and-run (`vulnerable_rbac.py → fixed_rbac.py`), offline, no cloud (analysis-first, no cluster).
+
 > **Your own test cluster (kind/minikube).** Prove the RBAC/escape path; use `auth can-i` to show capability without wrecking the cluster.
 
 **❌ Vulnerable** — a ServiceAccount bound to an over-broad Role (secrets read + exec), on a privileged pod:

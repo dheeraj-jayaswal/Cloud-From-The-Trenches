@@ -25,6 +25,10 @@ you're ready for real-infra practice, the pages point you at CloudGoat and the p
 | [`object-storage-exposure/`](object-storage-exposure/) | [Object-Storage-Exposure.md](../Object-Storage-Exposure.md) | Public-read bucket policy exposes a canary to anonymous GET; fix = Block Public Access + scoped policy |
 | [`secrets-in-cloud/`](secrets-in-cloud/) | [Secrets-In-Cloud.md](../Secrets-In-Cloud.md) | Recover a canary from env/Terraform-state/image layer; fix = secrets-manager reference |
 | [`gcp-iam-sa-abuse/`](gcp-iam-sa-abuse/) | [GCP-IAM-and-Service-Account-Abuse.md](../GCP-IAM-and-Service-Account-Abuse.md) | Impersonation-graph finds TokenCreator→owner path; fix removes the grant |
+| [`kubernetes-rbac-escape/`](kubernetes-rbac-escape/) | [Kubernetes-RBAC-and-Container-Escape.md](../Kubernetes-RBAC-and-Container-Escape.md) | `auth can-i` shows cluster-admin SA reads Secrets/exec + privileged pod; fix = least-priv RBAC + restricted PSS |
+| [`registry-image-supply-chain/`](registry-image-supply-chain/) | [Registry-and-Image-Supply-Chain.md](../Registry-and-Image-Supply-Chain.md) | Secret survives in an image layer + unsigned image deploys; fix = no-layer-secrets + cosign + signature admission |
+| [`azure-entra-id/`](azure-entra-id/) | [Azure-Entra-ID-Attacks.md](../Azure-Entra-ID-Attacks.md) | Over-broad Graph perms + add-creds-to-SP edge; fix = least-priv scopes + federation + PIM |
+| [`serverless-abuse/`](serverless-abuse/) | [Serverless-Abuse.md](../Serverless-Abuse.md) | Event→shell injection inherits an over-broad execution role; fix = no shell + least-priv role + secret-by-reference |
 
 *(One runnable lab per topic — the rollout fills the remaining Cloud topics in subsequent waves.)*
 
