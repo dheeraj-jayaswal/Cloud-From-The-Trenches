@@ -39,6 +39,9 @@ you're ready for real-infra practice, the pages point you at CloudGoat and the p
 | [`public-exposure-network/`](public-exposure-network/) | [Public-Exposure-and-Network-Misconfig.md](../Public-Exposure-and-Network-Misconfig.md) | Flag 0.0.0.0/0 sensitive ports + public snapshots; fix = restrict sources + private sharing |
 | [`cross-account-trust/`](cross-account-trust/) | [Cross-Account-Trust-and-Organization-Attacks.md](../Cross-Account-Trust-and-Organization-Attacks.md) | Any account assumes a `*`/no-ExternalId role; fix = specific principal + ExternalId |
 | [`cicd-oidc-federation/`](cicd-oidc-federation/) | [CICD-OIDC-Federation-to-Cloud.md](../CICD-OIDC-Federation-to-Cloud.md) | Wildcard OIDC `sub` lets any repo/PR mint creds; fix = StringEquals exact repo+ref + pinned aud |
+| [`data-services-kms/`](data-services-kms/) | [Data-Services-and-KMS-Abuse.md](../Data-Services-and-KMS-Abuse.md) | Key policy grants `*` decrypt → foreign principal reads the canary; fix = scoped key policy + `kms:ViaService` |
+| [`iac-terraform/`](iac-terraform/) | [IaC-and-Terraform-Attacks.md](../IaC-and-Terraform-Attacks.md) | State secret recovered + untrusted module `local-exec`; fix = secret-by-reference + pinned/trusted modules |
+| [`cloud-governance-mapping/`](cloud-governance-mapping/) | [Cloud-Governance-and-Compliance-Mapping.md](../Cloud-Governance-and-Compliance-Mapping.md) | Traceability checker maps findings → CIS/NIST-800-53/CCM/SOC2; flags open mandatory controls |
 
 **Every Cloud topic now has its own runnable lab.** Each is offline (pure Python 3, no cloud, no deps), with a `vulnerable_*` → `fixed_*` pair and a README. *(The `ssrf-metadata/` flagship additionally runs a real local mock-IMDS server and needs `flask`+`requests`.)*
 
