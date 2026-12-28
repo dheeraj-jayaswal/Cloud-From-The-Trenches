@@ -239,6 +239,8 @@ Authorized accounts only; planted benign secrets; recover + confirm read-only; r
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/secrets-in-cloud/`](labs/secrets-in-cloud/) — clone-and-run (`vulnerable_config.py → fixed_config.py`), offline, no cloud (offline, canary secret).
+
 > **Your own sandbox, dummy canary secret.** Show a secret recoverable from where it shouldn't live — env/IaC/logs — not by cracking KMS.
 
 **❌ Vulnerable** — a secret pasted into plaintext env vars / Terraform state instead of a secrets manager:

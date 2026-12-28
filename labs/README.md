@@ -21,8 +21,12 @@ you're ready for real-infra practice, the pages point you at CloudGoat and the p
 | Lab | Page it backs | What you'll do |
 |---|---|---|
 | [`ssrf-metadata/`](ssrf-metadata/) | [Cloud-Metadata-and-SSRF.md](../Cloud-Metadata-and-SSRF.md) | Run a toy SSRF app + mock IMDS, steal *fake* role creds, then apply the IMDSv2/egress-block fix |
+| [`iam-privilege-escalation/`](iam-privilege-escalation/) | [IAM-Privilege-Escalation.md](../IAM-Privilege-Escalation.md) | Mini pmapper finds a PassRole+RunInstances path to admin; fix scopes PassRole |
+| [`object-storage-exposure/`](object-storage-exposure/) | [Object-Storage-Exposure.md](../Object-Storage-Exposure.md) | Public-read bucket policy exposes a canary to anonymous GET; fix = Block Public Access + scoped policy |
+| [`secrets-in-cloud/`](secrets-in-cloud/) | [Secrets-In-Cloud.md](../Secrets-In-Cloud.md) | Recover a canary from env/Terraform-state/image layer; fix = secrets-manager reference |
+| [`gcp-iam-sa-abuse/`](gcp-iam-sa-abuse/) | [GCP-IAM-and-Service-Account-Abuse.md](../GCP-IAM-and-Service-Account-Abuse.md) | Impersonation-graph finds TokenCreator→owner path; fix removes the grant |
 
-*(More labs land as the hands-on rollout continues — one flagship lab per attack surface.)*
+*(One runnable lab per topic — the rollout fills the remaining Cloud topics in subsequent waves.)*
 
 ## Conventions
 
