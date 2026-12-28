@@ -45,6 +45,33 @@ you're ready for real-infra practice, the pages point you at CloudGoat and the p
 
 **Every Cloud topic now has its own runnable lab.** Each is offline (pure Python 3, no cloud, no deps), with a `vulnerable_*` → `fixed_*` pair and a README. *(The `ssrf-metadata/` flagship additionally runs a real local mock-IMDS server and needs `flask`+`requests`.)*
 
+## Run every lab at once
+
+```bash
+bash labs/run_all.sh      # runs all offline vulnerable_* + fixed_* (32 scripts), PASS/FAIL, non-zero exit on any error
+```
+
+A GitHub Actions workflow ([`.github/workflows/labs.yml`](../.github/workflows/labs.yml)) runs the same
+harness on every push/PR touching `labs/`, so the samples never bit-rot. Pure Python 3 stdlib — no
+deps, no cloud, no network. The server-based `ssrf-metadata/` flagship (marked `.skip_run_all`) is run
+manually via its own README/`attack.sh`.
+
+## Optional: real-infra tier (LocalStack)
+
+Two flagship labs include a `localstack_optional.py` that runs the attack/fix against **locally
+emulated AWS** via [LocalStack](https://localstack.cloud) instead of the offline stand-in:
+
+- [`object-storage-exposure/localstack_optional.py`](object-storage-exposure/localstack_optional.py) — a real public-read S3 bucket + Block-Public-Access fix
+- [`secrets-in-cloud/localstack_optional.py`](secrets-in-cloud/localstack_optional.py) — a real Secrets Manager reference + runtime resolve
+
+```bash
+pip install boto3 && localstack start -d      # endpoint http://localhost:4566
+python3 labs/object-storage-exposure/localstack_optional.py
+```
+
+They use dummy canaries, **skip cleanly if boto3/LocalStack isn't running**, and are **excluded from
+`run_all.sh`/CI** (they need LocalStack). No real cloud is ever touched.
+
 ## Conventions
 
 - `vulnerable_*` = the bad setup; `fixed_*` = the remediated version.

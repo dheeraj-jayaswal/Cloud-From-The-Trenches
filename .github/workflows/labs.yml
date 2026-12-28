@@ -1,0 +1,23 @@
+name: labs
+
+# Runs every offline lab's vulnerable_* and fixed_* script on push/PR so the samples never bit-rot.
+# Pure Python 3 stdlib — no dependencies, no cloud, no network. The server-based ssrf-metadata lab is
+# skipped (it needs flask+requests and long-running servers; run it manually).
+
+on:
+  push:
+    paths: ["labs/**", ".github/workflows/labs.yml"]
+  pull_request:
+    paths: ["labs/**", ".github/workflows/labs.yml"]
+  workflow_dispatch: {}
+
+jobs:
+  run-labs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run all offline labs (vulnerable_* + fixed_*)
+        run: bash labs/run_all.sh
