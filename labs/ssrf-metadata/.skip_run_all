@@ -1,0 +1,2 @@
+Skipped by run_all.sh / CI: this flagship runs long-running Flask servers (mock_imds.py +
+vulnerable_app.py / fixed_app.py) and needs flask+requests. Run it manually via README.md / attack.sh.
