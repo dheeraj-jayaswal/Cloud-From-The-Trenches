@@ -93,6 +93,9 @@ Surfaces the core attack-surface list folds together, broken out to the depth a 
 | Public exposure & network misconfiguration (0.0.0.0/0, public DBs/snapshots, peering) | [Public-Exposure-and-Network-Misconfig.md](Public-Exposure-and-Network-Misconfig.md) |
 | Cross-account trust & organization attacks (AssumeRole, confused deputy/ExternalId, SCPs) | [Cross-Account-Trust-and-Organization-Attacks.md](Cross-Account-Trust-and-Organization-Attacks.md) |
 | CI/CD → cloud OIDC federation abuse (over-permissive `sub`/`aud` trust conditions) | [CICD-OIDC-Federation-to-Cloud.md](CICD-OIDC-Federation-to-Cloud.md) |
+| Data services & KMS key-policy abuse (cross-account decrypt, snapshot/export exfil) | [Data-Services-and-KMS-Abuse.md](Data-Services-and-KMS-Abuse.md) |
+| IaC & Terraform attacks (state secrets, malicious modules, `local-exec` provisioners) | [IaC-and-Terraform-Attacks.md](IaC-and-Terraform-Attacks.md) |
+| Cloud governance & compliance mapping (CIS · NIST 800-53 · CSA CCM · FedRAMP · SOC 2) | [Cloud-Governance-and-Compliance-Mapping.md](Cloud-Governance-and-Compliance-Mapping.md) |
 
 ---
 
