@@ -29,8 +29,10 @@ you're ready for real-infra practice, the pages point you at CloudGoat and the p
 | [`registry-image-supply-chain/`](registry-image-supply-chain/) | [Registry-and-Image-Supply-Chain.md](../Registry-and-Image-Supply-Chain.md) | Secret survives in an image layer + unsigned image deploys; fix = no-layer-secrets + cosign + signature admission |
 | [`azure-entra-id/`](azure-entra-id/) | [Azure-Entra-ID-Attacks.md](../Azure-Entra-ID-Attacks.md) | Over-broad Graph perms + add-creds-to-SP edge; fix = least-priv scopes + federation + PIM |
 | [`serverless-abuse/`](serverless-abuse/) | [Serverless-Abuse.md](../Serverless-Abuse.md) | Event→shell injection inherits an over-broad execution role; fix = no shell + least-priv role + secret-by-reference |
+| [`logging-evasion-persistence/`](logging-evasion-persistence/) | [Logging-Detection-Evasion-and-Persistence.md](../Logging-Detection-Evasion-and-Persistence.md) | Foothold can disable logging (capability) + plant a backdoor surviving rotation; fix = least-priv + central logs + alerts |
+| [`cross-surface-chains/`](cross-surface-chains/) | [Cross-Surface-Chains.md](../Cross-Surface-Chains.md) | Walks SSRF→IMDSv1→over-broad role→storage; fix shows any one edge collapses the chain |
 
-*(One runnable lab per topic — the rollout fills the remaining Cloud topics in subsequent waves.)*
+**Every Cloud topic now has its own runnable lab.** Each is offline (pure Python 3, no cloud, no deps), with a `vulnerable_*` → `fixed_*` pair and a README. *(The `ssrf-metadata/` flagship additionally runs a real local mock-IMDS server and needs `flask`+`requests`.)*
 
 ## Conventions
 

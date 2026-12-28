@@ -229,6 +229,8 @@ Authorized accounts only; prove each hop with its benign method; stop at demonst
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/cross-surface-chains/`](labs/cross-surface-chains/) — clone-and-run self-contained chain (`vulnerable_chain.py` → `fixed_chain.py`), offline; complements the network-level [`labs/ssrf-metadata/`](labs/ssrf-metadata/) flagship.
+
 > **Reuses the SSRF→metadata lab** ([`labs/ssrf-metadata/`](labs/ssrf-metadata/)) as hop 1, then reasons the chain forward. Prove each hop with its page's safe method; stop at demonstrated control.
 
 **❌ Vulnerable (the chain)** — an app SSRF + an over-broad instance role = app → cloud → account:
