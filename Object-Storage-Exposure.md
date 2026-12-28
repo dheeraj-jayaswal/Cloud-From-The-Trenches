@@ -241,6 +241,8 @@ Authorized accounts only. Prove exposure via listing/benign object/HEAD; never b
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/object-storage-exposure/`](labs/object-storage-exposure/) — clone-and-run (`vulnerable_bucket.py → fixed_bucket.py`), offline, no cloud (offline bucket-policy evaluator).
+
 > **Sandbox account/bucket you own, dummy canary object.** Prove exposure by reading your own planted canary anonymously — never another tenant's data.
 
 **❌ Vulnerable** — a public-readable bucket policy (and/or ACL) on `lab-canary-bucket`:

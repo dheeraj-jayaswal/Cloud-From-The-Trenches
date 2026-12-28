@@ -272,6 +272,8 @@ Authorized accounts only. Prefer read-only graph analysis; any executed escalati
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/iam-privilege-escalation/`](labs/iam-privilege-escalation/) — clone-and-run (`vulnerable_policy.py → fixed_policy.py`), offline, no cloud (analysis-first, no live escalation).
+
 > **Analysis-first, no live escalation.** This one is a *policy* you reason about — the safe way to prove an escalation path is to show the permission graph allows it, not to actually seize admin. Use a sandbox account you own for any live step.
 
 **❌ Vulnerable policy** — a "developer" role that can pass a powerful role and launch compute (classic `iam:PassRole` + `ec2:RunInstances` escalation):

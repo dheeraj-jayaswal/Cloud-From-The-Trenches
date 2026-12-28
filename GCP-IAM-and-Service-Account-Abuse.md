@@ -256,6 +256,8 @@ Authorized projects only; prefer path analysis; any live step is a benign read a
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/gcp-iam-sa-abuse/`](labs/gcp-iam-sa-abuse/) — clone-and-run (`vulnerable_bindings.py → fixed_bindings.py`), offline, no cloud (analysis-first, no impersonation).
+
 > **Your own GCP sandbox project.** Prove the impersonation/escalation path; `--impersonate-service-account` shows capability cleanly.
 
 **❌ Vulnerable** — a low-priv principal granted `iam.serviceAccountTokenCreator` on a high-priv SA (classic GCP privesc):
