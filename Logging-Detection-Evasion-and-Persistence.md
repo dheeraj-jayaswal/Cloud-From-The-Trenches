@@ -251,6 +251,8 @@ Authorized accounts only; never disable prod logging; persistence artifacts are 
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/logging-evasion-persistence/`](labs/logging-evasion-persistence/) — clone-and-run (`vulnerable_account.py` → `fixed_account.py`), offline (evasion proven as a permission; persistence is a reversible labelled artifact).
+
 > **Your own sandbox account.** Prove the *capability* to blind logging and the *persistence* via a reversible, labelled artifact — never disable a client's prod logging.
 
 **❌ Vulnerable** — the foothold identity can stop the trail, and nothing alerts on identity/trust creation:
