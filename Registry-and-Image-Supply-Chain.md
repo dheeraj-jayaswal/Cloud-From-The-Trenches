@@ -245,6 +245,8 @@ Authorized systems only; benign test artifacts; remove anything you push; never 
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/registry-image-supply-chain/`](labs/registry-image-supply-chain/) — clone-and-run (`vulnerable_registry.py → fixed_registry.py`), offline, no cloud (offline layer/signature sim).
+
 > **Your own registry/image + dummy canary.** Show a secret baked into a layer and an unsigned image accepted — locally.
 
 **❌ Vulnerable** — a secret copied into a build layer + no signature/provenance required:

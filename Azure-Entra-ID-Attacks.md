@@ -260,6 +260,8 @@ Authorized tenants only; prefer path analysis; any live credential/role step is 
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/azure-entra-id/`](labs/azure-entra-id/) — clone-and-run (`vulnerable_entra.py → fixed_entra.py`), offline, no cloud (analysis-first, no tenant).
+
 > **Your own Entra tenant.** Analysis-first — show the escalation path via enumeration; demonstrate end-to-end only in a tenant you own.
 
 **❌ Vulnerable** — an app registration / service principal with an over-broad app role + a long-lived client secret:

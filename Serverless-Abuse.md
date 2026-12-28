@@ -228,6 +228,8 @@ Authorized accounts only; benign canaries; confirm creds read-only; don't pivot 
 
 ## 🧑‍💻 Hands-On — Dummy Lab (vulnerable → prove → fixed)
 
+> 🧪 **Runnable lab:** [`labs/serverless-abuse/`](labs/serverless-abuse/) — clone-and-run (`vulnerable_function.py → fixed_function.py`), offline, no cloud (offline, simulated shell).
+
 > **Your own sandbox function.** The key idea: a function runs AS an IAM identity, so injection/SSRF there inherits that role.
 
 **❌ Vulnerable (AWS Lambda)** — event data flows into a shell call + an over-broad execution role:
