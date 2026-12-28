@@ -84,6 +84,16 @@ Each page is a self-contained field note: fundamentals → enumerate → prove s
 | Logging, detection evasion & persistence (CloudTrail/Defender/SCC) | [Logging-Detection-Evasion-and-Persistence.md](Logging-Detection-Evasion-and-Persistence.md) |
 | Cross-surface chains (SSRF→cloud→AD, CI/CD→cloud) | [Cross-Surface-Chains.md](Cross-Surface-Chains.md) |
 
+### Beyond the Core — deeper offensive topics
+
+Surfaces the core attack-surface list folds together, broken out to the depth a real cloud red-team engagement needs.
+
+| Topic | Page |
+|---|---|
+| Public exposure & network misconfiguration (0.0.0.0/0, public DBs/snapshots, peering) | [Public-Exposure-and-Network-Misconfig.md](Public-Exposure-and-Network-Misconfig.md) |
+| Cross-account trust & organization attacks (AssumeRole, confused deputy/ExternalId, SCPs) | [Cross-Account-Trust-and-Organization-Attacks.md](Cross-Account-Trust-and-Organization-Attacks.md) |
+| CI/CD → cloud OIDC federation abuse (over-permissive `sub`/`aud` trust conditions) | [CICD-OIDC-Federation-to-Cloud.md](CICD-OIDC-Federation-to-Cloud.md) |
+
 ---
 
 ## 📚 Frameworks & Standards Referenced
