@@ -32,6 +32,14 @@ you're ready for real-infra practice, the pages point you at CloudGoat and the p
 | [`logging-evasion-persistence/`](logging-evasion-persistence/) | [Logging-Detection-Evasion-and-Persistence.md](../Logging-Detection-Evasion-and-Persistence.md) | Foothold can disable logging (capability) + plant a backdoor surviving rotation; fix = least-priv + central logs + alerts |
 | [`cross-surface-chains/`](cross-surface-chains/) | [Cross-Surface-Chains.md](../Cross-Surface-Chains.md) | Walks SSRF→IMDSv1→over-broad role→storage; fix shows any one edge collapses the chain |
 
+### Beyond the Core — deeper offensive topics
+
+| Lab | Page it backs | What you'll do |
+|---|---|---|
+| [`public-exposure-network/`](public-exposure-network/) | [Public-Exposure-and-Network-Misconfig.md](../Public-Exposure-and-Network-Misconfig.md) | Flag 0.0.0.0/0 sensitive ports + public snapshots; fix = restrict sources + private sharing |
+| [`cross-account-trust/`](cross-account-trust/) | [Cross-Account-Trust-and-Organization-Attacks.md](../Cross-Account-Trust-and-Organization-Attacks.md) | Any account assumes a `*`/no-ExternalId role; fix = specific principal + ExternalId |
+| [`cicd-oidc-federation/`](cicd-oidc-federation/) | [CICD-OIDC-Federation-to-Cloud.md](../CICD-OIDC-Federation-to-Cloud.md) | Wildcard OIDC `sub` lets any repo/PR mint creds; fix = StringEquals exact repo+ref + pinned aud |
+
 **Every Cloud topic now has its own runnable lab.** Each is offline (pure Python 3, no cloud, no deps), with a `vulnerable_*` → `fixed_*` pair and a README. *(The `ssrf-metadata/` flagship additionally runs a real local mock-IMDS server and needs `flask`+`requests`.)*
 
 ## Conventions
